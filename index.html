@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Label Tehuacán - Manufactura Textil</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-sage: #cad7cd;
+            --green-dark: #254126;
+            --green-card: #487853;
+            --green-hover: #355a3e;
+            --text-dark: #222222;
+            --text-muted: #4b5d4e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); line-height: 1.6; }
+        nav { background: #fff; padding: 12px 5%; display: flex; justify-content: flex-end; gap: 25px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+        nav a { text-decoration: none; color: var(--green-dark); font-weight: 600; font-size: 0.95rem; }
+        nav a:hover { text-decoration: underline; }
+        section { padding: 60px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .bg-sage { background-color: var(--bg-sage); border-bottom: 2px solid rgba(37, 65, 38, 0.1); }
+        .bg-white { background-color: #ffffff; }
+        .container { max-width: 1050px; width: 100%; }
+        .title-serif { font-family: 'Cinzel', serif; color: var(--green-dark); font-size: clamp(2.2rem, 4.5vw, 3.4rem); letter-spacing: 1px; margin-bottom: 30px; text-transform: uppercase; }
+        .hero-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 50px; margin: 10px 0 35px; }
+        .hero-logo { width: 310px; max-width: 100%; height: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; }
+        .hero-buttons { display: flex; flex-direction: column; gap: 24px; width: 240px; }
+        .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--green-card); color: #fff; text-decoration: none; font-weight: 600; font-style: italic; font-size: 0.95rem; padding: 16px 24px; border-radius: 50px; transition: 0.25s; box-shadow: 0 3px 6px rgba(0,0,0,0.12); }
+        .btn-pill:hover { background-color: var(--green-hover); transform: translateY(-2px); }
+        .hero-tagline { font-weight: 700; font-size: 1.15rem; color: #1a241b; max-width: 850px; margin: 0 auto; text-transform: uppercase; }
+        .about-logo { width: 230px; max-width: 100%; height: auto; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); background: #fff; }
+        .about-list { max-width: 780px; margin: 0 auto; text-align: left; color: var(--text-muted); font-size: 1.15rem; padding-left: 25px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 35px; max-width: 920px; margin: 15px auto 0; }
+        .service-card { background-color: var(--green-card); color: #fff; padding: 35px 25px; min-height: 290px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .service-card h3 { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; margin-bottom: 24px; line-height: 1.4; }
+        .service-card p { font-size: 1.02rem; line-height: 1.55; }
+        .title-sans-green { color: var(--green-card); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.25; margin-bottom: 35px; }
+        .banner-wrapper { width: 100%; max-width: 960px; margin: 0 auto; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .banner-wrapper img { width: 100%; height: auto; display: block; }
+        .join-section { padding-top: 20px; padding-bottom: 80px; }
+        .join-title { color: var(--green-card); font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 700; margin-bottom: 10px; }
+        .join-subtitle { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 35px; }
+        .contact-list { max-width: 780px; margin: 0 auto 35px; text-align: left; color: var(--text-muted); font-size: 1.1rem; padding-left: 25px; }
+        .contact-list li { margin-bottom: 14px; }
+        .contact-list a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+        .contact-list a:hover { text-decoration: underline; }
+        .btn-maps { font-style: normal; padding: 15px 32px; font-size: 1rem; }
+        footer { background-color: var(--green-dark); color: #fff; text-align: center; padding: 18px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Quiénes Somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#vacantes">Bolsa de Trabajo</a>
+    </nav>
+
+    <!-- SECCIÓN 1: PORTADA -->
+    <section id="inicio" class="bg-sage">
+        <div class="container">
+            <h1 class="title-serif">Private Label Tehuacán</h1>
+            <div class="hero-grid">
+                <img src="logo.png" alt="Logo Private Label Tehuacán" class="hero-logo">
+                <div class="hero-buttons">
+                    <a href="#vacantes" class="btn-pill">Ver vacantes o<br>Contáctanos</a>
+                    <a href="https://www.facebook.com/p/Vacantes-PL-Tehuacan-100075877128959/" target="_blank" rel="noopener noreferrer" class="btn-pill">Facebook</a>
+                    <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer" class="btn-pill">WhatsApp</a>
+                </div>
+            </div>
+            <p class="hero-tagline">Excelencia en manufactura textil y confección de prendas de alta calidad en Puebla.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: QUIÉNES SOMOS -->
+    <section id="nosotros" class="bg-sage">
+        <div class="container">
+            <h2 class="title-serif">¿Quiénes Somos?</h2>
+            <img src="logo.png" alt="Logo Private Label Tehuacán" class="about-logo">
+            <ul class="about-list">
+                <li>Somos una empresa líder en la industria de la confección ubicada en Tehuacán, Puebla. Nos especializamos en procesos de manufactura textil con altos estándares de calidad, compromiso y desarrollo para nuestra gente.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: SERVICIOS / CAPACIDADES -->
+    <section id="servicios" class="bg-sage">
+        <div class="container">
+            <h2 class="title-serif">Servicios / Capacidades</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Manufactura y Confección:</h3>
+                    <p>Producción a gran escala con precisión y entrega puntual.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Control de Calidad:</h3>
+                    <p>Supervisión rigurosa en cada etapa del proceso textil.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Compromiso Laboral:</h3>
+                    <p>Ambiente seguro, prestaciones de ley y crecimiento continuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: BOLSA DE TRABAJO -->
+    <section id="vacantes" class="bg-white">
+        <div class="container">
+            <h2 class="title-sans-green">Bolsa de Trabajo<br>(Reclutamiento)</h2>
+            <div class="banner-wrapper">
+                <img src="banner.png" alt="Instalaciones Private Label Tehuacán S.R.L. de C.V.">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: ÚNETE A NUESTRO EQUIPO Y UBICACIÓN -->
+    <section class="bg-white join-section">
+        <div class="container">
+            <h2 class="join-title">¡Únete a nuestro equipo!</h2>
+            <p class="join-subtitle">Recepción de solicitudes de lunes a viernes a partir de las 8:00 a.m.</p>
+            <ul class="contact-list">
+                <li><strong>Dirección:</strong> Carr. Federal Puebla-Tehuacán 4, El Centro, 75809 Tepanco de López, Pue.</li>
+                <li><strong>Teléfonos:</strong> <a href="tel:2383837171">238 383 7171</a> / <strong>WhatsApp:</strong> <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer">238 178 9938</a>.</li>
+            </ul>
+            <div>
+                 <a href="https://google.com/maps?q=18.520549,-97.505480" target="_blank" rel="noopener noreferrer" class="btn-pill btn-maps">
+    📍 Ver ubicación exacta en Google Maps
+</a>
+
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Private Label Tehuacán S. de R.L. de C.V. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
+
