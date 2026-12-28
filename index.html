@@ -176,8 +176,9 @@
                 <li><strong>Teléfonos:</strong> <a href="tel:2383837171">238 383 7171</a> / <strong>WhatsApp:</strong> <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer">238 178 9938</a>.</li>
             </ul>
             <div>
-                <a href="https://www.google.com/maps/search/?api=1&query=18.520549,-97.505480" target="_blank" rel="noopener noreferrer" class="btn-pill btn-maps">
-                    📍 Ver ubicación exacta en Google Maps
+                <a href="https://www.google.com/maps/search/?api=1&query=18.520549,-97.505480" onclick="abrirMapa(event)" class="btn-pill btn-maps">
+    📍 Ver ubicación exacta en Google Maps
+
                 </a>
             </div>
         </div>
@@ -206,7 +207,16 @@
         }, { threshold: 0.15 });
 
         reveals.forEach(reveal => observer.observe(reveal));
+	
+	
+        function abrirMapa(e) {
+            if (/Android/i.test(navigator.userAgent)) {
+                e.preventDefault();
+                window.location.href = "geo:18.520549,-97.505480?q=18.520549,-97.505480(Private+Label+Tehuacan)";
+            }
+        }
     </script>
+	
 
 </body>
 </html>
