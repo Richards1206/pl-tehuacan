@@ -253,6 +253,35 @@
                 font-weight: 700;
             }
 
+                            /* Título principal mejorado de la portada */
+                .hero-main-title {
+                    font-family: 'Cinzel', serif;
+                    font-size: clamp(2.8rem, 6vw, 4.4rem);
+                    font-weight: 700;
+                    letter-spacing: 3px;
+                    line-height: 1.15;
+                    margin-bottom: 35px;
+                    text-transform: uppercase;
+                    background: linear-gradient(135deg, #162b17 0%, #254126 55%, #487853 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    filter: drop-shadow(0 3px 6px rgba(37, 65, 38, 0.18));
+                    position: relative;
+                    display: inline-block;
+                    padding-bottom: 16px;
+                }
+                .hero-main-title::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 140px;
+                    height: 4px;
+                    background: linear-gradient(90deg, transparent, var(--green-card), transparent);
+                    border-radius: 2px;
+                }
+
     </style>
 </head>
 <body>
@@ -268,7 +297,7 @@
     <!-- SECCIÓN 1: PORTADA -->
     <section id="inicio" class="bg-sage">
         <div class="container">
-            <h1 class="title-serif anim-title">Private Label Tehuacán</h1>
+            <h1 class="hero-main-title anim-title">Private Label Tehuacán</h1>
             <div class="hero-grid">
                 <img src="logo.png" alt="Logo Private Label Tehuacán" class="hero-logo anim-logo">
                 <div class="hero-buttons anim-btns">
@@ -327,25 +356,34 @@
     
 
     <!-- SECCIÓN 3: SERVICIOS / CAPACIDADES -->
+       
     <section id="servicios" class="bg-sage">
         <div class="container reveal">
             <h2 class="title-serif">Servicios / Capacidades</h2>
             <div class="services-grid">
                 <div class="service-card">
                     <h3>Manufactura y Confección:</h3>
-                    <p>Producción a gran escala con precisión y entrega puntual.</p>
+                    <p>
+                        Producción a gran escala con tecnología especializada, precisión en cada costura y entregas puntuales adaptadas a las especificaciones técnicas de cada cliente y marca.
+                    </p>
                 </div>
                 <div class="service-card">
                     <h3>Control de Calidad:</h3>
-                    <p>Supervisión rigurosa en cada etapa del proceso textil.</p>
+                    <p>
+                        Supervisión rigurosa e inspección detallada en cada etapa del proceso textil, desde el corte y ensamble hasta el lavado y acabado final de cada prenda.
+                    </p>
                 </div>
                 <div class="service-card">
                     <h3>Compromiso Laboral:</h3>
-                    <p>Ambiente seguro, prestaciones de ley y crecimiento continuo.</p>
+                    <p>
+                        Entorno de trabajo seguro, ordenado y humano, respaldado por prestaciones de ley, capacitación constante y oportunidades reales de crecimiento profesional.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
+
+
 
             <!-- SECCIÓN EXTRA: BENEFICIOS DE TRABAJAR CON NOSOTROS -->
     <section id="beneficios" class="bg-sage">
