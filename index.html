@@ -182,6 +182,77 @@
                 padding-top: 12px;
             }
 
+            /* Cintillo de indicadores */
+            .stats-bar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 20px;
+                max-width: 900px;
+                margin: 40px auto 0;
+                padding: 25px;
+                background-color: var(--green-dark);
+                color: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 8px 20px rgba(37, 65, 38, 0.2);
+            }
+            .stat-box h3 {
+                font-family: 'Cinzel', serif;
+                font-size: 2rem;
+                color: #cad7cd;
+                margin-bottom: 5px;
+            }
+            .stat-box p {
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            /* Botón flotante Volver Arriba */
+            .btn-top {
+                position: fixed;
+                bottom: 24px;
+                left: 24px;
+                background-color: var(--green-dark);
+                color: #ffffff;
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                font-size: 1.2rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s, transform 0.3s;
+                z-index: 998;
+            }
+            .btn-top.visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .btn-top:hover {
+                transform: translateY(-3px);
+                background-color: var(--green-card);
+            }
+
+                        .hero-subtagline {
+                font-family: 'Open Sans', sans-serif;
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: var(--green-dark);
+                max-width: 800px;
+                margin: 22px auto 0;
+                line-height: 1.7;
+                opacity: 0;
+                animation: fadeUpHero 0.8s ease-out 0.8s forwards;
+            }
+            .hero-subtagline strong {
+                color: var(--green-card);
+                font-weight: 700;
+            }
+
     </style>
 </head>
 <body>
@@ -205,9 +276,16 @@
                     <a href="https://facebook.com/p/Vacantes-PL-Tehuacan-100075877128959/" target="_blank" rel="noopener noreferrer" class="btn-pill">Facebook</a>
                     <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer" class="btn-pill">WhatsApp</a>
                 </div>
+                        <p class="hero-tagline anim-tagline">Excelencia en manufactura textil y confección de prendas de alta calidad en Puebla.</p>
+            <div class="hero-subtagline">
+                <p style="margin-bottom: 12px;">
+                    Impulsamos el desarrollo industrial de nuestra región mediante procesos innovadores, tecnología especializada y estándares de calidad de clase mundial en cada etapa de confección y acabado.
+                </p>
+                <p>
+                    En <strong>Private Label Tehuacán</strong> combinamos la eficiencia productiva con el compromiso hacia nuestra gente, ofreciendo estabilidad y oportunidades reales de crecimiento profesional para el talento de Tehuacán, Tepanco de López y sus alrededores.
+                </p>
             </div>
-            <p class="hero-tagline anim-tagline">Excelencia en manufactura textil y confección de prendas de alta calidad en Puebla.</p>
-        </div>
+
     </section>
 
     <!-- SECCIÓN 2: QUIÉNES SOMOS -->
@@ -215,11 +293,38 @@
         <div class="container reveal">
             <h2 class="title-serif">¿Quiénes Somos?</h2>
             <img src="logo.png" alt="Logo Private Label Tehuacán" class="about-logo">
-            <ul class="about-list">
-                <li>Somos una empresa líder en la industria de la confección ubicada en Tehuacán, Puebla. Nos especializamos en procesos de manufactura textil con altos estándares de calidad, compromiso y desarrollo para nuestra gente.</li>
+                        <ul class="about-list">
+                <li style="margin-bottom: 14px;">
+                    Somos una empresa líder en la industria de la confección ubicada en la región de Tehuacán y Tepanco de López, Puebla. Nos especializamos en procesos integrales de manufactura textil con altos estándares de calidad, precisión y cumplimiento.
+                </li>
+                <li style="margin-bottom: 14px;">
+                    Contamos con infraestructura moderna, maquinaria especializada y un equipo técnico capacitado que nos permite responder con eficiencia a las exigencias del mercado nacional e internacional.
+                </li>
+                <li>
+                    Nuestra filosofía se basa en el respeto, la seguridad industrial y el crecimiento continuo, brindando estabilidad laboral y desarrollo profesional a cada integrante de nuestra plantilla.
+                </li>
             </ul>
+
+                        
+<!-- CINTILLO DE CIFRAS -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <h3>100%</h3>
+                    <p>Calidad Garantizada</p>
+                </div>
+                <div class="stat-box">
+                    <h3>+15 Años</h3>
+                    <p>Experiencia Textil</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Tehuacán Puebla</h3>
+                    <p>Manufactura Local</p>
+                </div>
+            </div>
         </div>
     </section>
+
+    
 
     <!-- SECCIÓN 3: SERVICIOS / CAPACIDADES -->
     <section id="servicios" class="bg-sage">
@@ -349,6 +454,10 @@
         </div>
     </section>
 
+     <!-- Botón volver arriba-->
+    <a href="#inicio" id="btnTop" class="btn-top" title="Volver arriba">↑</a>
+
+
     <!-- Botón flotante de WhatsApp -->
     <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Contáctanos por WhatsApp" aria-label="WhatsApp">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
@@ -356,9 +465,18 @@
         </svg>
     </a>
 
-    <footer>
-        © 2027 Private Label Tehuacán S. de R.L. de C.V. Todos los derechos reservados.
+       <footer>
+        <div style="max-width: 960px; margin: 0 auto;">
+            <p style="font-weight: 600; margin-bottom: 8px;">Private Label Tehuacán S. de R.L. de C.V.</p>
+            <p style="font-size: 0.85rem; color: #cad7cd; margin-bottom: 12px;">
+                Km 107 de la Carretera Federal Puebla-Tehuacán, en la zona de Tepanco de López, Puebla (cerca de la desviación a Magdalena Cuayucatepec). | Tel: 238 383 7171
+            </p>
+            <p style="font-size: 0.8rem; opacity: 0.85;">
+                © 2027 Todos los derechos reservados. | Desarrollado por <strong>Ingeniería en Sistemas</strong>.
+            </p>
+        </div>
     </footer>
+
 
     <!-- Script para activar animaciones al deslizar -->
         <script>
@@ -372,6 +490,10 @@
         }, { threshold: 0.15 });
 
         reveals.forEach(reveal => observer.observe(reveal));
+                const btnTop = document.getElementById("btnTop");
+        window.addEventListener("scroll", () => {
+            btnTop.classList.toggle("visible", window.scrollY > 400);
+        });
 
         // 1. Cargar el mapa interactivo (iframe)
         const dominioMapa = "maps.google" + ".com/maps";
