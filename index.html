@@ -21,7 +21,7 @@
         body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
         
         /* Navegación */
-        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(6px); padding: 12px 5%; display: flex; justify-content: flex-end; gap: 25px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(6px); padding: 12px 5%; display: flex; justify-content: flex-end; gap: 25px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
         nav a { text-decoration: none; color: var(--green-dark); font-weight: 600; font-size: 0.95rem; position: relative; transition: color 0.3s; }
         nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--green-card); transition: width 0.3s ease; }
         nav a:hover::after { width: 100%; }
@@ -69,19 +69,30 @@
 
         /* Bolsa de trabajo y banner */
         .title-sans-green { color: var(--green-card); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.25; margin-bottom: 35px; }
-        .banner-wrapper { width: 100%; max-width: 960px; margin: 0 auto; overflow: hidden; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.14); }
+        .banner-wrapper { width: 100%; max-width: 960px; margin: 0 auto 40px; overflow: hidden; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.14); }
         .banner-wrapper img { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
         .banner-wrapper:hover img { transform: scale(1.02); }
+
+        /* Requisitos y botón general de postulación */
+        .requisitos-box { max-width: 960px; margin: 0 auto 30px; background-color: var(--bg-sage); padding: 28px 30px; border-radius: 10px; border-left: 6px solid var(--green-dark); text-align: left; }
+        .requisitos-box h3 { color: var(--green-dark); font-size: 1.2rem; margin-bottom: 16px; }
+        .requisitos-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; list-style: none; color: #1a241b; font-weight: 600; font-size: 0.95rem; }
+        .requisitos-lista li::before { content: "✔ "; color: var(--green-dark); font-weight: 700; }
+        .btn-postular-general { font-style: normal; padding: 16px 34px; font-size: 1.05rem; }
 
         /* Contacto y ubicación */
         .join-section { padding-top: 20px; padding-bottom: 85px; }
         .join-title { color: var(--green-card); font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 700; margin-bottom: 10px; }
         .join-subtitle { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 35px; }
-        .contact-list { max-width: 780px; margin: 0 auto 35px; text-align: left; color: var(--text-muted); font-size: 1.1rem; padding-left: 25px; }
+        .contact-list { max-width: 780px; margin: 0 auto 30px; text-align: left; color: var(--text-muted); font-size: 1.1rem; padding-left: 25px; }
         .contact-list li { margin-bottom: 14px; }
         .contact-list a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
         .contact-list a:hover { text-decoration: underline; }
-        .btn-maps { font-style: normal; padding: 15px 32px; font-size: 1rem; }
+        .btn-maps { font-style: normal; padding: 15px 32px; font-size: 1rem; margin-bottom: 30px; }
+
+        /* Mapa interactivo iframe */
+        .map-embed-wrapper { max-width: 850px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,0.14); border: 2px solid rgba(72, 120, 83, 0.3); }
+        .map-embed-wrapper iframe { width: 100%; height: 360px; border: 0; display: block; }
 
         footer { background-color: var(--green-dark); color: #fff; text-align: center; padding: 20px; font-size: 0.9rem; }
 
@@ -100,12 +111,12 @@
     </style>
 </head>
 <body>
-
     <nav>
         <a href="#inicio">Inicio</a>
         <a href="#nosotros">Quiénes Somos</a>
         <a href="#servicios">Servicios</a>
         <a href="#vacantes">Bolsa de Trabajo</a>
+        <a href="#ubicacion">Ubicación</a>
     </nav>
 
     <!-- SECCIÓN 1: PORTADA -->
@@ -156,18 +167,38 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 4: BOLSA DE TRABAJO -->
+    <!-- SECCIÓN 4: BOLSA DE TRABAJO Y REQUISITOS -->
     <section id="vacantes" class="bg-white">
         <div class="container reveal">
             <h2 class="title-sans-green">Bolsa de Trabajo<br>(Reclutamiento)</h2>
             <div class="banner-wrapper">
                 <img src="banner.png" alt="Instalaciones Private Label Tehuacán S.R.L. de C.V.">
             </div>
+
+            <div class="requisitos-box">
+                <h3>📋 Documentación básica para contratación:</h3>
+                <ul class="requisitos-lista">
+                    <li>Solicitud de empleo elaborada</li>
+                    <li>INE vigente (copia)</li>
+                    <li>CURP actualizado</li>
+                    <li>Acta de nacimiento</li>
+                    <li>Comprobante de domicilio reciente</li>
+                    <li>Número de Seguro Social (NSS)</li>
+                    <li>Constancia de Situación Fiscal (RFC)</li>
+                </ul>
+            </div>
+
+            <div>
+                <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer" class="btn-pill btn-postular-general">
+    		Postularme por WhatsApp
+		</a>
+
+            </div>
         </div>
     </section>
 
     <!-- SECCIÓN 5: ÚNETE A NUESTRO EQUIPO Y UBICACIÓN -->
-    <section class="bg-white join-section">
+    <section id="ubicacion" class="bg-white join-section">
         <div class="container reveal">
             <h2 class="join-title">¡Únete a nuestro equipo!</h2>
             <p class="join-subtitle">Recepción de solicitudes de lunes a viernes a partir de las 8:00 a.m.</p>
@@ -176,10 +207,19 @@
                 <li><strong>Teléfonos:</strong> <a href="tel:2383837171">238 383 7171</a> / <strong>WhatsApp:</strong> <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer">238 178 9938</a>.</li>
             </ul>
             <div>
-                <a href="https://www.google.com/maps/search/?api=1&query=18.520549,-97.505480" onclick="abrirMapa(event)" class="btn-pill btn-maps">
-    📍 Ver ubicación exacta en Google Maps
-
+                <a id="btn-google-maps" href="#" target="_blank" rel="noopener noreferrer" onclick="abrirMapa(event)" class="btn-pill btn-maps">
+   			 📍 Ver ubicación exacta en Google Maps
                 </a>
+            </div>
+            <div class="map-embed-wrapper">
+                <iframe 
+                   
+       	 		id="mapa-pl"
+       	 		loading="lazy" 
+       	 		referrerpolicy="no-referrer-when-downgrade" 
+        		title="Mapa de ubicación Private Label Tehuacán">
+  	  	
+                </iframe>
             </div>
         </div>
     </section>
@@ -196,7 +236,7 @@
     </footer>
 
     <!-- Script para activar animaciones al deslizar -->
-    <script>
+        <script>
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -207,8 +247,16 @@
         }, { threshold: 0.15 });
 
         reveals.forEach(reveal => observer.observe(reveal));
-	
-	
+
+        // 1. Cargar el mapa interactivo (iframe)
+        const dominioMapa = "maps.google" + ".com/maps";
+        const coordsMapa = "?q=18.520549,-97.505480&hl=es&z=16&output=embed";
+        document.getElementById("mapa-pl").src = "https://" + dominioMapa + coordsMapa;
+
+        // 2. Configurar el botón de Google Maps para PC y celular
+        const urlMapsWeb = "https://www.google" + ".com/maps/search/?api=1&query=18.520549,-97.505480";
+        document.getElementById("btn-google-maps").href = urlMapsWeb;
+
         function abrirMapa(e) {
             if (/Android/i.test(navigator.userAgent)) {
                 e.preventDefault();
@@ -216,8 +264,6 @@
             }
         }
     </script>
-	
 
 </body>
 </html>
-
