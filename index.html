@@ -262,9 +262,12 @@
                     line-height: 1.15;
                     margin-bottom: 35px;
                     text-transform: uppercase;
-                    background: linear-gradient(135deg, #162b17 0%, #254126 55%, #487853 100%);
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
+                    
+                        background: linear-gradient(135deg, #162b17 0%, #254126 55%, #487853 100%);
+                        -webkit-background-clip: text;
+                        background-clip: text;
+                        -webkit-text-fill-color: transparent;
+
                     filter: drop-shadow(0 3px 6px rgba(37, 65, 38, 0.18));
                     position: relative;
                     display: inline-block;
@@ -471,7 +474,7 @@
             <h2 class="join-title">¡Únete a nuestro equipo!</h2>
             <p class="join-subtitle">Recepción de solicitudes de lunes a viernes a partir de las 8:00 a.m.</p>
             <ul class="contact-list">
-                <li><strong>Dirección:</strong> Km 107 de la Carretera Federal Puebla–Tehuacán, en la zona de Tepanco de López, Puebla (cerca de la desviación a Magdalena Cuayucatepec).</li>
+                <li><strong>Dirección:</strong> Km 107 de la Carretera Federal Puebla-Tehuacán, en la zona de Tepanco de López, Puebla (cerca de la desviación a Magdalena Cuayucatepec).</li>
                 <li><strong>Teléfonos:</strong> <a href="tel:2383837171">238 383 7171</a> / <strong>WhatsApp:</strong> <a href="https://wa.me/522381789938" target="_blank" rel="noopener noreferrer">238 178 9938</a>.</li>
             </ul>
             <div>
@@ -533,21 +536,22 @@
             btnTop.classList.toggle("visible", window.scrollY > 400);
         });
 
-        // 1. Cargar el mapa interactivo (iframe)
+               // 1. Cargar el mapa interactivo (iframe) con las nuevas coordenadas
         const dominioMapa = "maps.google" + ".com/maps";
-        const coordsMapa = "?q=18.520549,-97.505480&hl=es&z=16&output=embed";
+        const coordsMapa = "?q=18.521002,-97.505778&hl=es&z=16&output=embed";
         document.getElementById("mapa-pl").src = "https://" + dominioMapa + coordsMapa;
 
         // 2. Configurar el botón de Google Maps para PC y celular
-        const urlMapsWeb = "https://www.google" + ".com/maps/search/?api=1&query=18.520549,-97.505480";
+        const urlMapsWeb = "https://www.google" + ".com/maps/search/?api=1&query=18.521002,-97.505778";
         document.getElementById("btn-google-maps").href = urlMapsWeb;
 
         function abrirMapa(e) {
             if (/Android/i.test(navigator.userAgent)) {
                 e.preventDefault();
-                window.location.href = "geo:18.520549,-97.505480?q=18.520549,-97.505480(Private+Label+Tehuacan)";
+                window.location.href = "geo:18.521002,-97.505778?q=18.521002,-97.505778(Private+Label+Tehuacan)";
             }
         }
+
     </script>
 
 </body>
